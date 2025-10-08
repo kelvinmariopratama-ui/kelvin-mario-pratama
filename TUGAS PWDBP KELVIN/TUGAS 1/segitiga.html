@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Menghitung Luas dan Keliling Segitiga Sama Sisi</title>
+  <script>
+    function hitungSegitiga() {
+      let sisi = parseFloat(document.getElementById("sisi").value);
+
+      if (isNaN(sisi) || sisi <= 0) {
+        alert("Masukkan nilai sisi yang benar (lebih dari 0)");
+        return;
+      }
+
+      // Hitung tinggi segitiga sama sisi
+      let tinggi = (Math.sqrt(3) / 2) * sisi;
+
+      // Hitung luas dan keliling
+      let luas = 0.5 * sisi * tinggi;
+      let keliling = 3 * sisi;
+
+      document.getElementById("luas").value = luas.toFixed(2);
+      document.getElementById("keliling").value = keliling.toFixed(2);
+
+      gambarSegitiga(sisi);
+    }
+
+    function gambarSegitiga(sisi) {
+      let canvas = document.getElementById("kanvas");
+      let ctx = canvas.getContext("2d");
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      let skala = 5;
+      let sisiPx = sisi * skala;
+      let tinggiPx = (Math.sqrt(3) / 2) * sisiPx;
+
+      let startX = (canvas.width - sisiPx) / 2;
+      let startY = canvas.height - 20;
+
+      ctx.beginPath();
+      ctx.moveTo(startX, startY); // kiri bawah
+      ctx.lineTo(startX + sisiPx, startY); // kanan bawah
+      ctx.lineTo(startX + sisiPx / 2, startY - tinggiPx); // atas
+      ctx.closePath();
+
+      ctx.fillStyle = "#ADD8E6";
+      ctx.fill();
+      ctx.strokeStyle = "#000";
+      ctx.stroke();
+
+      // Gambar tinggi (dari atas ke tengah alas)
+      ctx.beginPath();
+      ctx.moveTo(startX + sisiPx / 2, startY - tinggiPx);
+      ctx.lineTo(startX + sisiPx / 2, startY);
+      ctx.strokeStyle = "red";
+      ctx.stroke();
+
+      ctx.fillStyle = "red";
+      ctx.font = "12px Arial";
+      ctx.fillText("tinggi", startX + sisiPx / 2 + 5, startY - tinggiPx / 2);
+    }
+  </script>
+</head>
+<body>
+  <h3>Menghitung Luas dan Keliling Segitiga Sama Sisi</h3>
+  <form>
+    <table>
+      <tr>
+        <td>Sisi</td>
+        <td>:</td>
+        <td><input type="text" id="sisi" size="6"></td>
+      </tr>
+      <tr>
+        <td>Luas</td>
+        <td>:</td>
+        <td><input type="text" id="luas" disabled size="10"></td>
+      </tr>
+      <tr>
+        <td>Keliling</td>
+        <td>:</td>
+        <td><input type="text" id="keliling" disabled size="10"></td>
+      </tr>
+      <tr>
+        <td colspan="3"><input type="button" value="Hitung & Gambar" onclick="hitungSegitiga()"></td>
+      </tr>
+    </table>
+  </form>
+
+  <h4>Gambar Segitiga Sama Sisi</h4>
+  <table>
+    <tr>
+      <td>
+        <canvas id="kanvas" width="400" height="300" style="border:1px solid #000;"></canvas>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>

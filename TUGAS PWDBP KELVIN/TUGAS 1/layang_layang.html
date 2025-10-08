@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Menghitung Luas dan Keliling Layang-Layang</title>
+    <script>
+        function hitungLayangLayang() {
+            let diagonal1 = parseFloat(document.getElementById("diagonal1").value);
+            let diagonal2 = parseFloat(document.getElementById("diagonal2").value);
+            let sisi1 = parseFloat(document.getElementById("sisi1").value);
+            let sisi2 = parseFloat(document.getElementById("sisi2").value);
+
+            if (diagonal1 <= 0 || diagonal2 <= 0 || sisi1 <= 0 || sisi2 <= 0 ||
+                isNaN(diagonal1) || isNaN(diagonal2) || isNaN(sisi1) || isNaN(sisi2)) {
+                alert("Masukkan semua nilai dengan benar (angka lebih dari 0)");
+                return;
+            }
+
+            let luas = 0.5 * diagonal1 * diagonal2;
+            let keliling = 2 * (sisi1 + sisi2);
+
+            document.getElementById("luas").value = luas.toFixed(2);
+            document.getElementById("keliling").value = keliling.toFixed(2);
+
+            gambarLayangLayang(diagonal1, diagonal2);
+        }
+
+        function gambarLayangLayang(diagonal1, diagonal2) {
+            let canvas = document.getElementById("canvas");
+            let ctx = canvas.getContext("2d");
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            let scale = 3;
+            let halfD1 = diagonal1 * scale / 2;
+            let halfD2 = diagonal2 * scale / 2;
+
+            let centerX = canvas.width / 2;
+            let centerY = canvas.height / 2;
+
+            ctx.beginPath();
+            ctx.moveTo(centerX, centerY - halfD2); // atas
+            ctx.lineTo(centerX + halfD1, centerY); // kanan
+            ctx.lineTo(centerX, centerY + halfD2); // bawah
+            ctx.lineTo(centerX - halfD1, centerY); // kiri
+            ctx.closePath();
+
+            ctx.fillStyle = "#FFCC00";
+            ctx.fill();
+            ctx.strokeStyle = "#000";
+            ctx.stroke();
+        }
+    </script>
+</head>
+<body>
+    <h3>Menghitung Luas dan Keliling Layang-Layang</h3>
+    <form>
+        <table>
+            <tr>
+                <td>Diagonal 1</td>
+                <td>:</td>
+                <td><input type="text" id="diagonal1" size="6"></td>
+            </tr>
+            <tr>
+                <td>Diagonal 2</td>
+                <td>:</td>
+                <td><input type="text" id="diagonal2" size="6"></td>
+            </tr>
+            <tr>
+                <td>Sisi 1</td>
+                <td>:</td>
+                <td><input type="text" id="sisi1" size="6"></td>
+            </tr>
+            <tr>
+                <td>Sisi 2</td>
+                <td>:</td>
+                <td><input type="text" id="sisi2" size="6"></td>
+            </tr>
+            <tr>
+                <td>Luas</td>
+                <td>:</td>
+                <td><input type="text" id="luas" size="8" disabled></td>
+            </tr>
+            <tr>
+                <td>Keliling</td>
+                <td>:</td>
+                <td><input type="text" id="keliling" size="8" disabled></td>
+            </tr>
+            <tr>
+                <td colspan="3"><input type="button" value="Hitung & Gambar" onclick="hitungLayangLayang()"></td>
+            </tr>
+        </table>
+    </form>
+
+    <h4>Gambar Layang-Layang:</h4>
+    <canvas id="canvas" width="400" height="300" style="border:1px solid #000;"></canvas>
+</body>
+</html>

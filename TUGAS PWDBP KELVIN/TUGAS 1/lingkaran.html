@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Menghitung Luas dan Keliling Lingkaran</title>
+    <script type="text/javascript">
+        function hitungluaskeliling() {
+            let jariJari = parseFloat(document.getElementById("jari2").value);
+
+            if (isNaN(jariJari) || jariJari <= 0) {
+                alert("Masukkan jari-jari yang valid (lebih dari 0)");
+                return;
+            }
+
+            let luas = Math.PI * jariJari * jariJari;
+            let keliling = 2 * Math.PI * jariJari;
+
+            document.getElementById("luas").value = luas.toFixed(2);
+            document.getElementById("keliling").value = keliling.toFixed(2);
+
+            gambarLingkaran(jariJari);
+        }
+
+        function gambarLingkaran(jariJari) {
+            let canvas = document.getElementById("kanvas");
+            let ctx = canvas.getContext("2d");
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            let skala = 5; // supaya gambar tidak terlalu besar
+            let radius = jariJari * skala;
+
+            // Gambar lingkaran
+            ctx.beginPath();
+            ctx.arc(canvas.width / 2, canvas.height / 2, radius, 0, 2 * Math.PI);
+            ctx.strokeStyle = "#000";
+            ctx.stroke();
+
+            // Gambar garis jari-jari
+            ctx.beginPath();
+            ctx.moveTo(canvas.width / 2, canvas.height / 2);
+            ctx.lineTo(canvas.width / 2 + radius, canvas.height / 2);
+            ctx.strokeStyle = "red";
+            ctx.stroke();
+
+    
+            ctx.fillStyle = "red";
+            ctx.font = "12px Arial";
+            ctx.fillText("jari-jari = " + jariJari, canvas.width / 2 + 5, canvas.height / 2 - 5);
+        }
+    </script>
+</head>
+<body>
+    <h3>Menghitung Luas dan Keliling Lingkaran</h3>
+    <form>
+        <table>
+            <tr>
+                <td>Jari-jari</td>
+                <td>:</td>
+                <td><input type="text" id="jari2" name="jari2"></td>
+            </tr>
+            <tr>
+                <td>Luas</td>
+                <td>:</td>
+                <td><input type="text" id="luas" name="luas" disabled size="10"></td>
+            </tr>
+            <tr>
+                <td>Keliling</td>
+                <td>:</td>
+                <td><input type="text" id="keliling" name="keliling" disabled size="10"></td>
+            </tr>
+            <tr>
+                <td colspan="3"><input type="button" value="Hitung Luas Keliling" onclick="hitungluaskeliling()"></td>
+            </tr>
+        </table>
+    </form>
+
+    <h4>Gambar Lingkaran</h4>
+    <table>
+        <tr>
+            <td>
+                <canvas id="kanvas" width="300" height="300" style="border:1px solid #000;"></canvas>
+            </td>
+            
+    </table>
+</body>
+</html>

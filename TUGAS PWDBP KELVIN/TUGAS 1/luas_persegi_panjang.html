@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Menghitung Luas dan Keliling Persegi Panjang</title>
+  <script>
+    function hitungPersegiPanjang() {
+      let panjang = parseFloat(document.getElementById("panjang").value);
+      let lebar = parseFloat(document.getElementById("lebar").value);
+
+      if (isNaN(panjang) || isNaN(lebar) || panjang <= 0 || lebar <= 0) {
+        alert("Masukkan panjang dan lebar yang benar (lebih dari 0)");
+        return;
+      }
+
+      let luas = panjang * lebar;
+      let keliling = 2 * (panjang + lebar);
+
+      document.getElementById("luas").value = luas.toFixed(2);
+      document.getElementById("keliling").value = keliling.toFixed(2);
+
+      gambarPersegiPanjang(panjang, lebar);
+    }
+
+    function gambarPersegiPanjang(panjang, lebar) {
+      const canvas = document.getElementById("kanvas");
+      const ctx = canvas.getContext("2d");
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      const skala = 10;
+      const p = panjang * skala;
+      const l = lebar * skala;
+
+      const startX = (canvas.width - p) / 2;
+      const startY = (canvas.height - l) / 2;
+
+      ctx.beginPath();
+      ctx.rect(startX, startY, p, l);
+      ctx.fillStyle = "#87CEFA";
+      ctx.fill();
+      ctx.strokeStyle = "#000";
+      ctx.stroke();
+
+      // Label panjang
+      ctx.fillStyle = "red";
+      ctx.font = "12px Arial";
+      ctx.fillText("panjang = " + panjang, startX + p / 2 - 30, startY - 10);
+
+      // Label lebar
+      ctx.fillStyle = "green";
+      ctx.fillText("lebar = " + lebar, startX - 60, startY + l / 2);
+    }
+  </script>
+</head>
+<body>
+  <h3>Menghitung Luas dan Keliling Persegi Panjang</h3>
+  <form>
+    <table>
+      <tr>
+        <td>Panjang</td>
+        <td>:</td>
+        <td><input type="text" id="panjang" size="6"></td>
+      </tr>
+      <tr>
+        <td>Lebar</td>
+        <td>:</td>
+        <td><input type="text" id="lebar" size="6"></td>
+      </tr>
+      <tr>
+        <td>Luas</td>
+        <td>:</td>
+        <td><input type="text" id="luas" disabled size="10"></td>
+      </tr>
+      <tr>
+        <td>Keliling</td>
+        <td>:</td>
+        <td><input type="text" id="keliling" disabled size="10"></td>
+      </tr>
+      <tr>
+        <td colspan="3"><input type="button" value="Hitung & Gambar" onclick="hitungPersegiPanjang()"></td>
+      </tr>
+    </table>
+  </form>
+
+  <h4>Gambar Persegi Panjang</h4>
+  <table>
+    <tr>
+      <td>
+        <canvas id="kanvas" width="400" height="300" style="border:1px solid #000;"></canvas>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>

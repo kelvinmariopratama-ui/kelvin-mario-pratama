@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inspiro - Kata Motivasi Harian</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to right, #8e2de2, #4a00e0);
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 40px;
+      border-radius: 15px;
+      text-align: center;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+      max-width: 600px;
+      width: 90%;
+      transition: all 0.3s ease-in-out;
+    }
+
+    .card:hover {
+      transform: scale(1.02);
+    }
+
+    h1 {
+      font-size: 32px;
+      margin-bottom: 20px;
+      letter-spacing: 1px;
+    }
+
+    #quote {
+      font-size: 20px;
+      font-style: italic;
+      margin-bottom: 30px;
+      min-height: 60px;
+      transition: opacity 0.5s ease;
+    }
+
+    button {
+      padding: 12px 25px;
+      border: none;
+      border-radius: 25px;
+      background-color: #ffffff;
+      color: #4a00e0;
+      font-size: 16px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: all 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #eee;
+    }
+
+    @media (max-width: 600px) {
+      h1 {
+        font-size: 24px;
+      }
+
+      #quote {
+        font-size: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h1>💡 Inspiro</h1>
+    <p id="quote">Klik tombol untuk mendapatkan motivasi harianmu!</p>
+    <button onclick="generateQuote()">🎲 Dapatkan Motivasi</button>
+  </div>
+
+  <script>
+    const quotes = [
+      "Jangan pernah menyerah pada impianmu.",
+      "Kegagalan adalah awal dari kesuksesan.",
+      "Lakukan yang terbaik, dan biarkan Tuhan melakukan sisanya.",
+      "Setiap hari adalah kesempatan baru.",
+      "Percayalah pada dirimu sendiri.",
+      "Jangan tunggu motivasi, jadilah motivasi!",
+      "Mulailah sekarang. Nanti itu jebakan.",
+      "Jangan takut untuk berbeda, takutlah untuk sama seperti semua orang.",
+      "Langkah kecil hari ini bisa menjadi lompatan besar di masa depan.",
+      "Terus melangkah meskipun perlahan, kamu tetap lebih maju dari yang diam."
+    ];
+
+    function generateQuote() {
+      const quoteText = document.getElementById("quote");
+      const random = Math.floor(Math.random() * quotes.length);
+      
+      // efek animasi muncul ulang
+      quoteText.style.opacity = 0;
+      setTimeout(() => {
+        quoteText.textContent = quotes[random];
+        quoteText.style.opacity = 1;
+      }, 300);
+    }
+  </script>
+</body>
+</html>

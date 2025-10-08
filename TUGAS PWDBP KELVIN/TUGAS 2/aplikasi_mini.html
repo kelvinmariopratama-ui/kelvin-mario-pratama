@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Mood Tracker Harian</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      padding: 0;
+      transition: background 0.5s ease;
+      color: #fff;
+      text-align: center;
+    }
+
+    .container {
+      padding: 40px;
+    }
+
+    h1 {
+      margin-bottom: 10px;
+    }
+
+    select, button {
+      padding: 10px;
+      margin: 10px;
+      font-size: 16px;
+      border-radius: 8px;
+      border: none;
+      outline: none;
+    }
+
+    button {
+      background-color: #ffffff;
+      color: #333;
+      cursor: pointer;
+    }
+
+    #history {
+      margin-top: 30px;
+      background: rgba(255,255,255,0.1);
+      padding: 20px;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Mood Tracker Harian 😊</h1>
+    <p>Bagaimana perasaanmu hari ini?</p>
+    <select id="mood">
+      <option value="">-- Pilih Mood --</option>
+      <option value="senang">😄 Senang</option>
+      <option value="sedih">😢 Sedih</option>
+      <option value="stres">😖 Stres</option>
+      <option value="tenang">😌 Tenang</option>
+    </select>
+    <br>
+    <button onclick="simpanMood()">Simpan Mood</button>
+
+    <div id="history">
+      <h3>Riwayat Mood:</h3>
+      <ul id="moodList"></ul>
+    </div>
+  </div>
+
+  <script>
+    const moodColors = {
+      senang: '#4CAF50',
+      sedih: '#607D8B',
+      stres: '#F44336',
+      tenang: '#2196F3'
+    };
+
+    function simpanMood() {
+      const mood = document.getElementById("mood").value;
+      if (!mood) {
+        alert("Pilih mood terlebih dahulu!");
+        return;
+      }
+
+      // Ubah background
+      document.body.style.backgroundColor = moodColors[mood] || "#333";
+
+      // Simpan ke localStorage
+      const date = new Date().toLocaleDateString();
+      const moodData = JSON.parse(localStorage.getItem("moodHistory")) || [];
+      moodData.push({ date, mood });
+      localStorage.setItem("moodHistory", JSON.stringify(moodData));
+
+      tampilkanRiwayat();
+    }
+
+    function tampilkanRiwayat() {
+      const moodData = JSON.parse(localStorage.getItem("moodHistory")) || [];
+      const list = document.getElementById("moodList");
+      list.innerHTML = "";
+
+      moodData.slice(-5).reverse().forEach(item => {
+        const li = document.createElement("li");
+        li.textContent = `${item.date}: ${item.mood}`;
+        list.appendChild(li);
+      });
+    }
+
+    // Tampilkan riwayat saat dibuka
+    tampilkanRiwayat();
+  </script>
+</body>
+</html>

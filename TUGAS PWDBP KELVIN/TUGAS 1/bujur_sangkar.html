@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Menghitung Luas dan Keliling Bujur Sangkar</title>
+    <script type="text/javascript">
+        function hitungluaskeliling() {
+            var sisi = parseFloat(document.getElementById("sisi").value);
+
+            if (isNaN(sisi) || sisi <= 0) {
+                alert("Masukkan panjang sisi yang valid (angka lebih dari 0)");
+                return;
+            }
+
+            var luas = sisi * sisi;
+            var keliling = 4 * sisi;
+
+            document.getElementById("luas").value = luas.toFixed(2);
+            document.getElementById("keliling").value = keliling.toFixed(2);
+
+            // Gambar bujur sangkar
+            gambarBujurSangkar(sisi);
+        }
+
+        function gambarBujurSangkar(sisi) {
+            var canvas = document.getElementById("myCanvas");
+            var ctx = canvas.getContext("2d");
+
+            // Bersihkan canvas sebelum menggambar
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            // Skala supaya sisi kecil terlihat lebih besar
+            var scale = 10;
+
+            // Batasi ukuran maksimal agar tidak keluar canvas
+            var sisiCanvas = Math.min(sisi * scale, canvas.width - 20);
+
+            // Posisi mulai menggambar (agar tidak di pojok)
+            var startX = 50;
+            var startY = 50;
+
+            // Gambar bujur sangkar
+            ctx.beginPath();
+            ctx.rect(startX, startY, sisiCanvas, sisiCanvas);
+            ctx.fillStyle = "#90EE90";
+            ctx.fill();
+            ctx.strokeStyle = "#000000";
+            ctx.lineWidth = 2;
+            ctx.stroke();
+
+            // Tambahkan teks sisi
+            ctx.fillStyle = "#000000";
+            ctx.font = "16px Arial";
+            ctx.fillText("Sisi: " + sisi, startX, startY - 10);
+        }
+    </script>
+</head>
+<body>
+    <form>
+        <h3>Menghitung Luas dan Keliling Bujur Sangkar</h3>
+        <table>
+            <tr>
+                <td>Sisi</td>
+                <td>:</td>
+                <td><input type="text" id="sisi" name="sisi"></td>
+            </tr>
+            <tr>
+                <td>Luas</td>
+                <td>:</td>
+                <td><input type="text" id="luas" name="luas" disabled="true" size="5"></td>
+            </tr>
+            <tr>
+                <td>Keliling</td>
+                <td>:</td>
+                <td><input type="text" id="keliling" name="keliling" disabled="true" size="5"></td>
+            </tr>
+            <tr>
+                <td></td>
+                <td></td>
+                <td><input type="button" value="Hitung & Gambar" onclick="hitungluaskeliling()"></td>
+            </tr>
+        </table>
+    </form>
+
+    <h4>Gambar Bujur Sangkar</h4>
+    <canvas id="myCanvas" width="400" height="300" style="border:1px solid #000000;"></canvas>
+</body>
+</html>
